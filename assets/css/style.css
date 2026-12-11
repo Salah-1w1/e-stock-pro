@@ -1,0 +1,544 @@
+/* ============================================================
+   E-Stock Pro - Feuille de style simple
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #333333;
+    background-color: #f2f2f2;
+}
+
+h1, h2, h3, p {
+    margin-top: 0;
+}
+
+a {
+    color: #1a4f8b;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ===================== Header ===================== */
+
+.topbar {
+    background-color: #2f4f6f;
+    color: #ffffff;
+    border-bottom: 3px solid #1f3a52;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0;
+}
+
+.brand {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.brand:hover {
+    text-decoration: none;
+}
+
+.main-nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    text-decoration: underline;
+}
+
+.main-nav a.active {
+    font-weight: bold;
+}
+
+.user-menu {
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.user-menu a {
+    color: #ffffff;
+    margin-left: 10px;
+}
+
+.user-info {
+    margin-right: 5px;
+}
+
+/* ===================== Page ===================== */
+
+.page-content {
+    padding: 20px 0 30px;
+    min-height: 500px;
+}
+
+.page-head {
+    margin-bottom: 15px;
+}
+
+.page-head h1 {
+    margin-bottom: 5px;
+    font-size: 24px;
+}
+
+.subtitle {
+    color: #666666;
+    margin-bottom: 10px;
+}
+
+.page-actions .btn {
+    margin-right: 5px;
+    margin-top: 5px;
+}
+
+/* ===================== KPI ===================== */
+
+.kpi-grid {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.kpi-card {
+    flex: 1 1 220px;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    padding: 15px;
+}
+
+.kpi-label {
+    color: #555555;
+    margin-bottom: 8px;
+}
+
+.kpi-number {
+    margin-bottom: 0;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.kpi-number span {
+    font-size: 14px;
+    font-weight: normal;
+    color: #666666;
+}
+
+.kpi-number.danger {
+    color: #cc0000;
+}
+
+/* ===================== Cartes ===================== */
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    margin-bottom: 20px;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 15px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.card-head h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.count-pill {
+    color: #666666;
+    font-size: 13px;
+}
+
+/* ===================== Filtres ===================== */
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 15px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.filters .form-control {
+    flex: 1 1 200px;
+}
+
+.filters select.form-control {
+    flex: 0 1 220px;
+}
+
+/* ===================== Tableau ===================== */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid #dddddd;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.data-table th {
+    background-color: #e9e9e9;
+    font-size: 13px;
+}
+
+.data-table tbody tr.ligne-alerte {
+    background-color: #ffe5e5;
+}
+
+.qty-control {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.qty-value {
+    min-width: 25px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid #999999;
+    background-color: #f5f5f5;
+    color: #333333;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.badge {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.badge-ok {
+    color: #006600;
+}
+
+.badge-alerte {
+    color: #cc0000;
+}
+
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+
+.actions-cell .inline-form {
+    margin-left: 5px;
+}
+
+.empty-state {
+    text-align: center;
+    color: #666666;
+    padding: 20px !important;
+}
+
+.muted {
+    color: #999999;
+}
+
+/* ===================== Boutons ===================== */
+
+.btn {
+    display: inline-block;
+    padding: 7px 12px;
+    border: 1px solid #999999;
+    background-color: #e6e6e6;
+    color: #333333;
+    font-family: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: #337ab7;
+    border-color: #2e6da4;
+    color: #ffffff;
+}
+
+.btn-success {
+    background-color: #5cb85c;
+    border-color: #4cae4c;
+    color: #ffffff;
+}
+
+.btn-danger {
+    background-color: #d9534f;
+    border-color: #c9302c;
+    color: #ffffff;
+}
+
+.btn-light {
+    background-color: #f5f5f5;
+    border-color: #cccccc;
+    color: #333333;
+}
+
+.btn-sm {
+    padding: 4px 8px;
+    font-size: 13px;
+}
+
+.btn:disabled {
+    color: #999999;
+    background-color: #eeeeee;
+    cursor: not-allowed;
+}
+
+/* ===================== Messages ===================== */
+
+.alert {
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    border: 1px solid #cccccc;
+}
+
+.alert-success {
+    background-color: #e6ffe6;
+    border-color: #99cc99;
+    color: #006600;
+}
+
+.alert-error {
+    background-color: #ffe6e6;
+    border-color: #cc9999;
+    color: #990000;
+}
+
+.alert-info {
+    background-color: #e6f0ff;
+    border-color: #99aacc;
+    color: #003366;
+}
+
+/* ===================== Formulaires ===================== */
+
+.form-card {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.form-body {
+    padding: 15px;
+}
+
+.form-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.form-group {
+    flex: 1 1 45%;
+}
+
+.form-group.full {
+    flex-basis: 100%;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.form-control {
+    width: 100%;
+    padding: 7px;
+    border: 1px solid #aaaaaa;
+    background-color: #ffffff;
+    color: #333333;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.help-text {
+    margin: 4px 0 0;
+    color: #666666;
+    font-size: 12px;
+}
+
+.form-actions {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #dddddd;
+}
+
+.form-actions .btn {
+    margin-right: 5px;
+}
+
+.error-summary {
+    background-color: #ffe6e6;
+    border: 1px solid #cc9999;
+    padding: 10px;
+    margin-bottom: 15px;
+    color: #990000;
+}
+
+.error-summary ul {
+    margin: 5px 0 0 20px;
+    padding: 0;
+}
+
+.required {
+    color: #cc0000;
+}
+
+/* ===================== Connexion ===================== */
+
+.auth-wrapper {
+    padding: 30px 0;
+}
+
+.auth-card {
+    width: 420px;
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    padding: 20px;
+}
+
+.auth-head {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.auth-head h1 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.auth-head p {
+    color: #666666;
+    margin-bottom: 0;
+}
+
+.demo-box {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border: 1px solid #dddddd;
+    font-size: 13px;
+}
+
+.demo-box p {
+    margin-bottom: 4px;
+}
+
+.demo-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* ===================== Footer ===================== */
+
+.footer {
+    background-color: #ffffff;
+    border-top: 1px solid #cccccc;
+    color: #666666;
+    font-size: 12px;
+    padding: 10px 0;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* ===================== Responsive ===================== */
+
+@media (max-width: 900px) {
+    .header-inner {
+        align-items: flex-start;
+    }
+
+    .user-menu {
+        margin-left: auto;
+        text-align: right;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        padding-top: 8px;
+        border-top: 1px solid #4a6a88;
+    }
+}
+
+@media (max-width: 700px) {
+    .form-group {
+        flex-basis: 100%;
+    }
+
+    .kpi-grid {
+        flex-direction: column;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+    }
+}

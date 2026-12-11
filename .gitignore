@@ -1,0 +1,14 @@
+# Fichiers systeme
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editeurs
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Configuration locale (si vous en ajoutez une plus tard)
+.env
