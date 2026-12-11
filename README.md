@@ -1,55 +1,62 @@
 # E-Stock Pro — Mini-projet Développement Web 2
 
-تطبيق ويب ديال تسيير المخزن (gestion de stock) مبني بـ **PHP POO + MySQL + PDO**، مع واجهة بسيطة وواضحة، أدوار (ADMIN / GESTIONNAIRE)، إحصائيات، وتصدير CSV.
+Application web de gestion de stock développée en **PHP orienté objet + MySQL (PDO)**.
+Elle permet de gérer un catalogue de produits, de suivre les quantités, de détecter les
+stocks critiques et d'exporter l'inventaire au format CSV.
+L'application propose deux rôles : **ADMIN** et **GESTIONNAIRE**.
 
 ---
 
-## 1. فين كاين المشروع وكيفاش تفتحو
+## 1. Installation et lancement
 
-- **المسار:** `C:\xampp\htdocs\e-stock-pro`
-- **الرابط:** <http://localhost/e-stock-pro/login.php>
+- **Dossier du projet :** `C:\xampp\htdocs\e-stock-pro`
+- **URL :** <http://localhost/e-stock-pro/login.php>
 
-### خطوات التشغيل
+### Étapes
 
-1. حل **XAMPP Control Panel**.
-2. شغّل **Apache** و **MySQL** (Start).
-3. حل المتصفح ودخل للرابط: `http://localhost/e-stock-pro/login.php`
-4. دخل بأحد الحسابات التجريبية (تحت).
+1. Ouvrir **XAMPP Control Panel**.
+2. Démarrer **Apache** et **MySQL**.
+3. Ouvrir un navigateur et accéder à `http://localhost/e-stock-pro/login.php`.
+4. Se connecter avec l'un des comptes de test ci-dessous.
 
-> ملاحظة: المشروع كيخدم على Apache ديال XAMPP. إلا بدّلتي المنفذ (مثلاً 8080)، غادي يولي الرابط `http://localhost:8080/e-stock-pro/login.php`.
+> Remarque : si Apache utilise un autre port (par exemple 8080), l'URL devient
+> `http://localhost:8080/e-stock-pro/login.php`.
 
 ---
 
-## 2. الحسابات التجريبية
+## 2. Comptes de test
 
-| الدور | Email | Mot de passe |
+| Rôle | Email | Mot de passe |
 |---|---|---|
 | ADMIN | `admin@estock.ma` | `password` |
 | GESTIONNAIRE | `stock@estock.ma` | `password` |
 
-- **ADMIN**: كيقدر يشوف كلشي + يزيد + يعدل + يحذف + يصدّر CSV + يعدل الكميات.
-- **GESTIONNAIRE**: كيقدر يشوف، يبحث، يفلتر، يعدل الكميات (+/-)، ويصدّر CSV. ما كيقدرش يزيد/يعدل/يحذف منتوج.
+- **ADMIN** : consultation, recherche, filtres, ajout, modification, suppression,
+  ajustement des quantités et export CSV.
+- **GESTIONNAIRE** : consultation, recherche, filtres, ajustement des quantités (`+` / `-`)
+  et export CSV. Il ne peut pas ajouter, modifier ou supprimer un produit.
 
 ---
 
-## 3. قاعدة البيانات
+## 3. Base de données
 
-- **الاسم:** `gestion_stock_db`
-- **الترميز:** `utf8mb4` / `utf8mb4_unicode_ci`
-- **السكريبت:** `C:\xampp\htdocs\e-stock-pro\sql\gestion_stock_db.sql`
-- **الحالة:** تم إنشاء القاعدة واستيراد السكريبت بنجاح.
+- **Nom :** `gestion_stock_db`
+- **Encodage :** `utf8mb4` / `utf8mb4_unicode_ci`
+- **Script :** `sql/gestion_stock_db.sql`
+- **État :** base créée et script importé avec succès.
 
-### كيفاش تعاود تستورد القاعدة
+### Réimporter la base
 
-1. حل phpMyAdmin: <http://localhost/phpmyadmin>
-2. اختار `gestion_stock_db` من اليسار.
-3. من فوق: **Importer** → اختار الملف `sql/gestion_stock_db.sql` → **Go**.
+1. Ouvrir phpMyAdmin : <http://localhost/phpmyadmin>
+2. Sélectionner `gestion_stock_db` dans la colonne de gauche.
+3. Cliquer sur **Importer**, choisir `sql/gestion_stock_db.sql`, puis **Exécuter**.
 
-> تنبيه: السكريبت كيعاود يصايب الجداول، يعني إلا ستوردتيه مرة أخرى غادي تمسح البيانات اللي زدتي. استعملو غير فالأول ولا إلا بغيتي ترجع للبيانات التجريبية.
+> Attention : le script recrée les tables. Une réimportation efface les données
+> existantes et restaure les données de démonstration.
 
-### إعدادات الاتصال
+### Paramètres de connexion
 
-كاينين فـ `config/database.php`:
+Ils se trouvent dans `config/database.php` :
 
 ```php
 private const DB_HOST = '127.0.0.1';
@@ -58,66 +65,66 @@ private const DB_USER = 'root';
 private const DB_PASS = '';
 ```
 
-إلا درتي mot de passe لـ root فـ MySQL، بدّل `DB_PASS`.
+Si un mot de passe est défini pour l'utilisateur `root` de MySQL, modifier `DB_PASS`.
 
 ---
 
-## 4. شنو كاين فالمشروع (Features)
+## 4. Fonctionnalités
 
 ### Authentification
-- `login.php`: تسجيل الدخول بـ `password_verify()`.
-- تخزين المستخدم فـ `$_SESSION['user']`.
-- `session_regenerate_id(true)` بعد الدخول (حماية من session fixation).
-- `logout.php`: تدمير الجلسة والكوكي.
+- `login.php` : connexion vérifiée avec `password_verify()`.
+- Utilisateur stocké dans `$_SESSION['user']`.
+- `session_regenerate_id(true)` après la connexion (protection contre la fixation de session).
+- `logout.php` : destruction de la session et du cookie.
 
 ### Tableau de bord (`index.php`)
-- 3 KPIs محسوبين من MySQL:
+- 3 indicateurs calculés directement en SQL :
   - **Valeur totale du stock** = `SUM(prix * quantite)`.
   - **Nombre de références** = `COUNT(*)`.
-  - **Produits en alerte** = عدد المنتجات اللي `quantite <= seuil_alerte`.
-- بحث بالاسم + فلتر بالكاتيغوري.
-- جدول المنتجات، والسطورة اللي فيها أليرت كتولي حمراء/برتقالية.
-- أزرار `+` و `-` لتعديل الكمية مباشرة (POST + PRG).
+  - **Produits en alerte** = nombre de produits dont `quantite <= seuil_alerte`.
+- Recherche par libellé et filtre par catégorie.
+- Tableau des produits, avec une ligne colorée lorsque le stock est critique.
+- Boutons `+` et `-` pour ajuster la quantité (envoi POST puis redirection).
 
-### CRUD (ADMIN فقط)
-- `ajouter.php`: إضافة منتوج مع validation côté serveur.
-- `modifier.php`: تعديل منتوج.
-- `supprimer.php`: حذف منتوج (POST فقط، مع CSRF).
+### CRUD (réservé à l'ADMIN)
+- `ajouter.php` : ajout d'un produit avec validation côté serveur.
+- `modifier.php` : modification d'un produit.
+- `supprimer.php` : suppression d'un produit (POST uniquement, avec jeton CSRF).
 
 ### Export CSV
-- `export.php`: كيولد `inventaire_YYYY-MM-DD.csv`.
-- الهيدر: `ID;Libelle;Prix;Quantite;Statut;Categorie`
-- الفاصل: `;`
-- الحالة: `EN STOCK` ولا `ALERTE STOCK`
-- كيستعمل `fputcsv()` + BOM UTF-8 باش Excel يبانو الحروف الفرنسية مزيان.
+- `export.php` génère un fichier `inventaire_AAAA-MM-JJ.csv`.
+- En-tête : `ID;Libelle;Prix;Quantite;Statut;Categorie`
+- Séparateur : `;`
+- Statut : `EN STOCK` ou `ALERTE STOCK`
+- Utilisation de `fputcsv()` et d'un BOM UTF-8 pour un affichage correct dans Excel.
 
 ---
 
-## 5. بنية الملفات
+## 5. Structure des fichiers
 
 ```text
 e-stock-pro/
 ├── config/
-│   ├── database.php        # ConnexionBDD (Singleton PDO) + e()
-│   └── init.php            # Session, autoload, auth helpers, CSRF, flash
+│   ├── database.php        # ConnexionBDD (Singleton PDO) + fonction e()
+│   └── init.php            # Session, autoload, authentification, CSRF, messages flash
 ├── classes/
 │   ├── Personne.php        # Classe abstraite (nom, prénom, email)
-│   ├── Utilisateur.php     # Hérite Personne + motDePasse + role
-│   ├── Produit.php         # Entité Produit (encapsulation + validation)
-│   └── StockManager.php    # DAO : CRUD, KPIs, recherche, export CSV
+│   ├── Utilisateur.php     # Hérite de Personne + mot de passe + rôle
+│   ├── Produit.php         # Entité Produit (encapsulation, validation, alerte)
+│   └── StockManager.php    # DAO : CRUD, statistiques, recherche, export CSV
 ├── assets/
 │   └── css/
-│       └── style.css       # Design (KPIs, tableaux, alertes, formulaires)
+│       └── style.css       # Feuille de style (mise en page, tableau, formulaires)
 ├── templates/
-│   ├── header.php          # Header + navigation + messages flash
-│   └── footer.php          # Footer
+│   ├── header.php          # En-tête, navigation, messages flash
+│   └── footer.php          # Pied de page
 ├── sql/
 │   └── gestion_stock_db.sql
-├── index.php               # Dashboard
+├── index.php               # Tableau de bord
 ├── login.php
-├── ajouter.php             # Admin
-├── modifier.php            # Admin
-├── supprimer.php           # Admin (POST)
+├── ajouter.php             # ADMIN
+├── modifier.php            # ADMIN
+├── supprimer.php           # ADMIN (POST)
 ├── export.php
 ├── logout.php
 └── README.md
@@ -125,68 +132,70 @@ e-stock-pro/
 
 ---
 
-## 6. الأمان المطبق
+## 6. Sécurité mise en place
 
-| الخطر | الحل فالمشروع |
+| Risque | Solution appliquée |
 |---|---|
-| SQL Injection | Requêtes préparées PDO فكل بلاصة (`prepare` + `execute` / `bindValue`) |
-| XSS | دالة `e()` = `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')` فكل عرض |
-| Validation | validation côté serveur بـ `$erreurs` (ماشي غير HTML) |
-| Accès غير مصرح | `exigerConnexion()` و `exigerAdmin()` فكل صفحة محمية |
-| PRG (F5) | بعد كل INSERT/UPDATE/DELETE كاين `header('Location: ...'); exit;` |
-| CSRF | token فكل POST + `hash_equals()` |
-| Session fixation | `session_regenerate_id(true)` بعد login |
-| أخطاء PDO | `try/catch (PDOException)` + معالجة الخطأ 1062 (doublon) |
-| كلمة السر | مخزنة hash بـ `password_hash()`، والتحقق بـ `password_verify()` |
+| Injection SQL | Requêtes préparées PDO partout (`prepare` + `execute` / `bindValue`) |
+| XSS | Fonction `e()` = `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')` sur chaque affichage |
+| Validation | Validation côté serveur avec un tableau `$erreurs` (pas seulement en HTML) |
+| Accès non autorisé | `exigerConnexion()` et `exigerAdmin()` sur chaque page protégée |
+| Double soumission (F5) | Pattern PRG : `header('Location: ...'); exit;` après chaque INSERT / UPDATE / DELETE |
+| CSRF | Jeton dans chaque formulaire POST, vérifié avec `hash_equals()` |
+| Fixation de session | `session_regenerate_id(true)` après la connexion |
+| Erreurs PDO | `try/catch (PDOException)` et gestion de l'erreur 1062 (doublon) |
+| Mot de passe | Stocké en hash avec `password_hash()`, vérifié avec `password_verify()` |
 
 ---
 
-## 7. كيفاش تشرح المشروع للبروف (نقاط سريعة)
+## 7. Points clés pour la présentation
 
-1. **POO:**
-   - `Personne` classe **abstraite** فيها الخصائص المشتركة.
-   - `Utilisateur` كـ**يرث** منها (`extends`) وكيزيد `motDePasse` و `role`.
-   - `Produit` فيها **encapsulation**: خصائص `private` + getters/setters + validation.
-   - `Produit::estEnAlerte()` و `__toString()` (méthode magique).
+1. **POO**
+   - `Personne` est une classe **abstraite** contenant les propriétés communes.
+   - `Utilisateur` **hérite** de `Personne` (`extends`) et ajoute `motDePasse` et `role`.
+   - `Produit` applique l'**encapsulation** : propriétés `private`, getters/setters et validation.
+   - `Produit::estEnAlerte()` et `Produit::__toString()` (méthode magique).
 
-2. **PDO:**
-   - `ConnexionBDD` **Singleton**: اتصال واحد فقط.
-   - `ERRMODE_EXCEPTION`, `FETCH_ASSOC`, `EMULATE_PREPARES = false`.
+2. **PDO**
+   - `ConnexionBDD` est un **Singleton** : une seule connexion pour toute l'application.
+   - Options : `ERRMODE_EXCEPTION`, `FETCH_ASSOC`, `EMULATE_PREPARES = false`.
 
-3. **StockManager (DAO):**
-   - كل SQL فبلاصة واحدة.
-   - `getAllProduits()` كترجع **objets Produit** ماشي arrays.
-   - `getStatistiques()` كتستعمل `SUM` و `COUNT`.
+3. **StockManager (DAO)**
+   - Toutes les requêtes SQL sont regroupées dans une seule classe.
+   - `getAllProduits()` retourne des **objets Produit**, pas des tableaux.
+   - `getStatistiques()` utilise `SUM` et `COUNT`.
 
-4. **PRG:**
-   - مثلاً فـ `index.php`: بعد `+`/`-` كاين redirect باش F5 ما يعاودش العملية.
+4. **PRG (Post / Redirect / Get)**
+   - Après un clic sur `+` ou `-`, une redirection évite de rejouer l'opération avec F5.
 
-5. **Export CSV:**
-   - `fputcsv($handle, [...], ';')` + headers HTTP + BOM.
-
----
-
-## 8. سيناريوهات الاختبار
-
-1. دخل بـ `admin@estock.ma / password`.
-2. شوف الـ KPIs والمنتوجات اللي فيهم alerte (Souris + Écran).
-3. زيد منتوج جديد من **Ajouter un produit**.
-4. عدلو من **Modifier**.
-5. حيدو من **Supprimer** (confirm).
-6. جرب `+` و `-` فجدول المنتجات.
-7. جرب البحث والفلتر.
-8. صدّر CSV وشوفو فـ Excel.
-9. خرج (Déconnexion) ودخل بـ `stock@estock.ma / password`:
-   - ما غاديش تشوف أزرار الإضافة/التعديل/الحذف.
-   - جرب تدخل مباشرة لـ `ajouter.php` → كيرجعك لـ `index.php`.
-10. جرب كلمة سر غالطة → كيبان message d'erreur.
-11. جرب تدخل `' OR '1'='1` فكلمة السر → ما كيدخلش (requêtes préparées).
+5. **Export CSV**
+   - `fputcsv($handle, [...], ';')` avec en-têtes HTTP et BOM UTF-8.
 
 ---
 
-## 9. ملاحظات
+## 8. Scénarios de test
 
-- التصميم كيستعمل خطوط النظام، يعني ما كاينش اعتماد على الإنترنت.
-- التصميم بسيط بحال مشروع طالب: **بلا إيموجيز، بلا gradients، بلا ظلال (shadows)، بلا animations**.
-- المشروع مبني على **البنية الأساسية** المطلوبة فالقسم 6 من الموضوع (ماشي MVC). MVC كان **atout اختياري**، ويمكن نزيدوه من بعد إلا بغيتي.
-- إلا بغيتي تعرض المشروع، حسن حل XAMPP وقبل ما تبدا تأكد أن Apache و MySQL خدامين.
+1. Se connecter avec `admin@estock.ma / password`.
+2. Vérifier les indicateurs et les produits en alerte (Souris, Écran).
+3. Ajouter un produit via **Ajouter un produit**.
+4. Modifier ce produit via **Modifier**.
+5. Le supprimer via **Supprimer** (avec confirmation).
+6. Tester les boutons `+` et `-` dans le tableau.
+7. Tester la recherche et le filtre par catégorie.
+8. Exporter le CSV et l'ouvrir dans Excel.
+9. Se déconnecter, puis se connecter avec `stock@estock.ma / password` :
+   - les boutons d'ajout, de modification et de suppression ne sont pas affichés ;
+   - un accès direct à `ajouter.php` redirige vers `index.php`.
+10. Saisir un mauvais mot de passe : un message d'erreur s'affiche.
+11. Saisir `' OR '1'='1` comme mot de passe : la connexion est refusée (requêtes préparées).
+
+---
+
+## 9. Remarques
+
+- Le design utilise les polices système : aucune dépendance à Internet.
+- L'interface reste volontairement simple, sans emojis, sans dégradés, sans ombres
+  et sans animations.
+- Le projet suit la **structure de base** demandée dans la section 6 du sujet (pas de MVC).
+  Le MVC est un atout optionnel qui peut être ajouté par la suite.
+- Avant toute démonstration, vérifier que **Apache** et **MySQL** sont démarrés dans XAMPP.
