@@ -12,6 +12,3 @@ Desktop.ini
 
 # Configuration locale (si vous en ajoutez une plus tard)
 .env
-
-# Guide personnel de revision (non versionne)
-guide-explication.html
